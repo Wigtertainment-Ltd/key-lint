@@ -45,6 +45,11 @@ The [React adapter reference](packages/core/src/adapters/react/README.md) covers
 Scan history is saved per project. Light and dark themes are included. Remote and
 mixed-source results are read-only; see the [remote translation guide](docs/remote-translations.md).
 
+KeyLint checks for updates at startup and prompts you before downloading a new version.
+Choose **Install now** to download the update and restart KeyLint, or **Later** to
+download it in the background and install it when you quit. The portable Windows
+build skips automatic updates.
+
 ## Command line
 
 Node.js 26 LTS is recommended. Run a scan without installing KeyLint globally:
