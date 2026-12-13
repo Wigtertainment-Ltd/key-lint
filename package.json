@@ -42,7 +42,7 @@
 		"pack:linux": "npm run build:electron && electron-builder --linux --x64 --dir",
 		"dist:linux": "npm run build:electron && electron-builder --linux --x64 --publish never",
 		"test": "npm run build:core && ng test",
-		"test:electron": "node --test electron/ipc-handlers.spec.cjs electron/preload.spec.cjs electron/remote-translation-transport.spec.cjs electron/translation-source-store.spec.cjs",
+		"test:electron": "node --test electron/auto-update.spec.cjs electron/ipc-handlers.spec.cjs electron/preload.spec.cjs electron/remote-translation-transport.spec.cjs electron/translation-source-store.spec.cjs",
 		"test:action": "node --test packages/action/action.spec.cjs",
 		"test:packages": "npm run build:core && npm run test --workspaces --if-present && npm run test:action && npm run test:electron",
 		"lint": "npm run build:core && npm run lint:desktop && npm run lint --workspace @key-lint/core && npm run lint --workspace @key-lint/cli && npm run lint:action",

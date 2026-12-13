@@ -2,6 +2,7 @@ const { app, BrowserWindow, dialog, ipcMain, safeStorage, shell } = require('ele
 const path = require('path');
 const fs = require('fs/promises');
 const { autoUpdater } = require('electron-updater');
+const { checkForAppUpdate } = require('./electron/auto-update');
 const { registerIpcHandlers } = require('./electron/ipc-handlers');
 
 let mainWindow
@@ -59,17 +60,9 @@ function initAutoUpdater() {
 		return;
 	}
 
-	// A failing update check (no published release yet, offline, ...) must never block startup.
-	autoUpdater.on('error', (error) => {
-		console.warn('Auto-update check failed:', error == null ? 'unknown error' : error.message);
+	checkForAppUpdate({ autoUpdater, dialog, mainWindow, locale: app.getLocale() }).catch((error) => {
+		console.warn('Auto-update failed:', error?.message ?? error);
 	});
-
-	const check = autoUpdater.checkForUpdatesAndNotify();
-	if (check && typeof check.catch === 'function') {
-		check.catch((error) => {
-			console.warn('Auto-update check failed:', error.message);
-		});
-	}
 }
 
 app.on('ready', function () {
